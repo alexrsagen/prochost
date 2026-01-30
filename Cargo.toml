@@ -1,0 +1,47 @@
+[package]
+name = "prochost"
+description = "SSH process host allowing remote PTY access"
+authors = ["Alexander Sagen <alexander@sagen.me>"]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+env_logger = "0.11"
+dunce = "1.0"
+bitvec = "1.0"
+bcrypt = "0.18"
+russh = "0.56"
+rand = "0.8.5" # match russh version
+regex = "1.12"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["termios", "process", "pty", "fs"] }
+signal-hook = "0.4"
+signal-hook-tokio = "0.4"
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies.windows-service]
+version = "0.8"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+    "Win32_System_Pipes",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_Storage_FileSystem",
+]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+sd-notify = "0.4"
